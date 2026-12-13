@@ -1,6 +1,7 @@
 
 const express = require("express");
 const router = express.Router();
+console.log("RECOMMENDATION ROUTES FILE LOADED");
 
 const recommendationController = require("../controllers/recommendationController");
 
@@ -15,6 +16,20 @@ router.get(
     "/my-recommendations",
     authMiddleware,
     recommendationController.getMyRecommendations
+);
+
+// Find matching tutors for the logged-in student
+router.get(
+    "/smart-tutor-matches",
+    authMiddleware,
+    recommendationController.getSmartTutorMatches
+);
+
+// Create Learning Needs for the logged-in student
+router.post(
+    "/student-learning-needs",
+    authMiddleware,
+    recommendationController.createMyLearningNeed
 );
 
 // Get all recommendations (Admin only, checked in controller)
@@ -36,6 +51,13 @@ router.get(
     "/:id",
     authMiddleware,
     recommendationController.getRecommendationById
+);
+
+// Update Learning Needs for the logged-in student
+router.put(
+    "/student-learning-needs/:id",
+    authMiddleware,
+    recommendationController.updateMyLearningNeed
 );
 
 // Update recommendation (Admin only, checked in controller)
